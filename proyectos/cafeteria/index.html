@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Aroma — Café de especialidad</title>
+  <meta name="description" content="Landing page de ejemplo para una cafetería: menú, horarios, ubicación y pedidos por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#" class="logo">☕ Café Aroma</a>
+      <button class="nav__toggle" aria-label="Abrir menú">☰</button>
+      <nav class="nav__links">
+        <a href="#menu">Menú</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero__content">
+      <p class="hero__kicker">Café de especialidad · Tostado artesanal</p>
+      <h1>El mejor café<br>para empezar tu día</h1>
+      <p>Granos seleccionados de Colombia, Etiopía y Brasil, preparados por baristas que aman lo que hacen.</p>
+      <div class="hero__cta">
+        <a href="#menu" class="btn">Ver menú</a>
+        <a href="#ubicacion" class="btn btn--light">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section">
+    <div class="container">
+      <h2 class="title">Nuestro menú</h2>
+      <p class="subtitle">Elige una categoría</p>
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" data-cat="cafe">Cafés</button>
+        <button class="tab" data-cat="frio">Bebidas frías</button>
+        <button class="tab" data-cat="dulce">Pastelería</button>
+      </div>
+      <div class="menu" id="menu-list"></div>
+    </div>
+  </section>
+
+  <section id="nosotros" class="section section--alt">
+    <div class="container about">
+      <div class="about__img" aria-hidden="true">🫘</div>
+      <div>
+        <h2 class="title title--left">Nuestra historia</h2>
+        <p>Café Aroma nació en 2019 como un pequeño carro de café en la feria del barrio. Hoy tenemos nuestro propio local, pero seguimos con la misma idea: café honesto, preparado con calma y servido con una sonrisa.</p>
+        <div class="stats">
+          <div><strong>+15.000</strong><span>tazas al año</span></div>
+          <div><strong>4.9 ★</strong><span>en Google</span></div>
+          <div><strong>3</strong><span>orígenes de grano</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="opiniones" class="section">
+    <div class="container">
+      <h2 class="title">Lo que dicen nuestros clientes</h2>
+      <div class="reviews">
+        <blockquote>“El mejor flat white de la ciudad. Siempre vuelvo.”<cite>— Camila R.</cite></blockquote>
+        <blockquote>“Ambiente tranquilo para trabajar y el cheesecake es increíble.”<cite>— Diego M.</cite></blockquote>
+        <blockquote>“Atención muy cálida, se nota que les apasiona el café.”<cite>— Fernanda S.</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="section section--alt">
+    <div class="container location">
+      <div>
+        <h2 class="title title--left">Visítanos</h2>
+        <p>📍 Av. Ejemplo 1234, Santiago</p>
+        <p class="open" id="open-status"></p>
+        <table class="hours">
+          <tr><td>Lunes a viernes</td><td>08:00 – 20:00</td></tr>
+          <tr><td>Sábado</td><td>09:00 – 20:00</td></tr>
+          <tr><td>Domingo</td><td>10:00 – 18:00</td></tr>
+        </table>
+      </div>
+      <iframe class="map" title="Mapa de ubicación" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-70.66%2C-33.45%2C-70.64%2C-33.43&layer=mapnik"></iframe>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Café Aroma · Proyecto de demostración</p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp (cambia el número) -->
+  <a class="whatsapp" href="https://wa.me/56900000000?text=Hola,%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">💬 Pedir</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
