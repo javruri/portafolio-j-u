@@ -3,268 +3,182 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TuMarca Dev — Desarrollo Web a Medida</title>
-  <meta name="description" content="Desarrollo web frontend y backend: landing pages, sitios corporativos, tiendas y aplicaciones web a medida.">
+  <title>[Tu Nombre] — Desarrollo web</title>
+  <meta name="description" content="Estudiante de Ingeniería Civil Informática. Desarrollo web frontend y backend: landing pages, sitios y aplicaciones a medida.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- ===== NAVEGACIÓN ===== -->
   <header class="nav">
     <div class="container nav__inner">
-      <a href="#inicio" class="logo">&lt;TuMarca<span>/</span>&gt;</a>
-      <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <a href="#inicio" class="logo">tunombre<span>.dev</span></a>
+      <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false">Menú</button>
       <nav class="nav__links">
-        <a href="#servicios">Servicios</a>
         <a href="#proyectos">Proyectos</a>
-        <a href="#proceso">Proceso</a>
-        <a href="#planes">Planes</a>
+        <a href="#servicios">Servicios</a>
         <a href="#sobre-mi">Sobre mí</a>
-        <a href="#contacto" class="btn btn--small">Contacto</a>
+        <a href="#contacto">Contacto</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- ===== HERO ===== -->
-    <section id="inicio" class="hero">
-      <div class="container hero__inner">
-        <div class="hero__text">
-          <p class="tag">Disponible para nuevos proyectos</p>
-          <h1>Convierto tus ideas en <span class="grad">sitios y aplicaciones web</span> que funcionan.</h1>
-          <p class="lead">Desarrollo frontend y backend a medida: rápido, responsive y pensado para que tu negocio consiga clientes en internet.</p>
-          <div class="hero__cta">
-            <a href="#contacto" class="btn">Cotiza tu proyecto</a>
-            <a href="#proyectos" class="btn btn--ghost">Ver proyectos</a>
+    <section id="inicio" class="hero container">
+      <p class="status">Disponible para proyectos freelance</p>
+      <h1>Hola, soy [Tu Nombre].<br><span class="grad">Desarrollo sitios y aplicaciones web.</span></h1>
+      <p class="lead">Estudiante de último año de Ingeniería Civil Informática. Trabajo frontend y backend: desde una landing para tu negocio hasta una app con base de datos.</p>
+      <div class="hero__cta">
+        <a href="#proyectos" class="btn">Probar demos en vivo</a>
+        <a href="#contacto" class="link">Escríbeme →</a>
+      </div>
+      <p class="stack mono">HTML · CSS · JavaScript · React · Node.js · PostgreSQL · Git</p>
+    </section>
+
+    <section id="proyectos" class="section container">
+      <div class="section__head">
+        <h2><span class="mono">01</span>Proyectos</h2>
+        <p class="muted">No son capturas: son demos reales. Úsalas aquí mismo.</p>
+      </div>
+
+      <!-- Para agregar un proyecto: copia un botón en .player__tabs y un <article> en .player__info
+           con el mismo data-demo, y pon la ruta de tu demo en data-src -->
+      <div class="player">
+        <div class="player__tabs" role="tablist" aria-label="Demos">
+          <button role="tab" class="is-active" data-demo="0">Cafetería</button>
+          <button role="tab" data-demo="1">Barbería</button>
+          <button role="tab" data-demo="2">Dashboard</button>
+        </div>
+
+        <div class="browser">
+          <div class="browser__bar">
+            <span class="browser__dots"><i></i><i></i><i></i></span>
+            <span class="browser__url mono" id="demo-url">tunombre.dev/cafeteria</span>
+            <div class="device" aria-label="Tamaño de pantalla">
+              <button class="is-active" data-device="desktop">Escritorio</button>
+              <button data-device="mobile">Celular</button>
+            </div>
           </div>
-          <ul class="stack">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Node.js</li><li>PostgreSQL</li>
-          </ul>
+          <div class="browser__screen" id="demo-screen">
+            <iframe id="demo-frame" src="proyectos/cafeteria/index.html" title="Demo en vivo"></iframe>
+          </div>
         </div>
-        <div class="hero__code" aria-hidden="true">
-<pre><code><span class="c-k">const</span> proyecto = {
-  cliente: <span class="c-s">"Tu negocio"</span>,
-  objetivo: <span class="c-s">"Más ventas"</span>,
-  entrega: <span class="c-s">"A tiempo"</span>,
-  calidad: <span class="c-n">100</span>,
-};
 
-<span class="c-k">await</span> <span class="c-f">construir</span>(proyecto);
-<span class="c-c">// ✅ Listo para publicar</span></code></pre>
-        </div>
-      </div>
-    </section>
+        <div class="player__info">
+          <article class="project is-active" data-demo="0" data-src="proyectos/cafeteria/index.html" data-url="cafeteria">
+            <div>
+              <h3>Landing page para cafetería</h3>
+              <p>Carta por categorías, estado "abierto / cerrado" según el horario, mapa y pedido por WhatsApp.</p>
+            </div>
+            <div class="project__meta">
+              <p class="try"><span class="mono">Prueba</span>Cambia de categoría en la carta.</p>
+              <p class="mono tags">HTML · CSS · JS</p>
+              <div class="project__links">
+                <a href="proyectos/cafeteria/index.html" target="_blank">Pantalla completa ↗</a>
+                <a href="#" target="_blank">Código ↗</a>
+              </div>
+            </div>
+          </article>
 
-    <!-- ===== SERVICIOS ===== -->
-    <section id="servicios" class="section">
-      <div class="container">
-        <h2 class="section__title">Servicios</h2>
-        <p class="section__sub">Todo lo que necesitas para tener presencia profesional en la web.</p>
-        <div class="grid grid--3">
-          <article class="card">
-            <div class="card__icon">🎨</div>
-            <h3>Frontend</h3>
-            <p>Landing pages y sitios web modernos, adaptados a celular, rápidos y optimizados para Google (SEO básico).</p>
+          <article class="project" data-demo="1" data-src="proyectos/reservas/index.html" data-url="barberia">
+            <div>
+              <h3>Sistema de agenda de horas para barberías</h3>
+              <p>El cliente elige servicio (corte, barba), día y hora libre. El barbero ve sus reservas e ingresos estimados en un panel.</p>
+            </div>
+            <div class="project__meta">
+              <p class="try"><span class="mono">Prueba</span>Reserva una hora y luego abre la pestaña Admin.</p>
+              <p class="mono tags">JavaScript · localStorage · Validaciones</p>
+              <div class="project__links">
+                <a href="proyectos/reservas/index.html" target="_blank">Pantalla completa ↗</a>
+                <a href="#" target="_blank">Código ↗</a>
+              </div>
+            </div>
           </article>
-          <article class="card">
-            <div class="card__icon">⚙️</div>
-            <h3>Backend y APIs</h3>
-            <p>APIs REST, bases de datos, autenticación de usuarios y paneles de administración con Node.js.</p>
-          </article>
-          <article class="card">
-            <div class="card__icon">🚀</div>
-            <h3>Publicación y mantención</h3>
-            <p>Dominio, hosting, correo corporativo, correcciones y mejoras continuas después de la entrega.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- ===== PROYECTOS ===== -->
-    <section id="proyectos" class="section section--alt">
-      <div class="container">
-        <h2 class="section__title">Proyectos</h2>
-        <p class="section__sub">Algunos trabajos y proyectos de práctica. <em>(Reemplaza estos ejemplos por los tuyos.)</em></p>
-        <div class="filters" role="group" aria-label="Filtrar proyectos">
-          <button class="filter is-active" data-filter="todos">Todos</button>
-          <button class="filter" data-filter="frontend">Frontend</button>
-          <button class="filter" data-filter="fullstack">Full stack</button>
-        </div>
-        <div class="grid grid--3">
-          <article class="project" data-cat="frontend">
-            <div class="project__img" style="--c1:#6366f1;--c2:#ec4899">☕</div>
-            <div class="project__body">
-              <h3>Landing para cafetería</h3>
-              <p>Sitio de una página con menú por categorías, horario "abierto ahora", mapa y botón directo a WhatsApp.</p>
-              <ul class="chips"><li>HTML</li><li>CSS</li><li>JS</li></ul>
-              <div class="project__links"><a href="proyectos/cafeteria/index.html" target="_blank">Demo</a><a href="#">Código</a></div>
+          <article class="project" data-demo="2" data-src="proyectos/dashboard/index.html" data-url="dashboard">
+            <div>
+              <h3>Dashboard de ventas para tiendas</h3>
+              <p>Indicadores con comparación contra el período anterior, gráficos, filtros y exportación a CSV.</p>
             </div>
-          </article>
-          <article class="project" data-cat="fullstack">
-            <div class="project__img" style="--c1:#0ea5e9;--c2:#22c55e">📅</div>
-            <div class="project__body">
-              <h3>Sistema de reservas</h3>
-              <p>App para agendar horas: elige servicio, día y hora disponible; panel admin con reservas e ingresos.</p>
-              <ul class="chips"><li>JavaScript</li><li>localStorage</li><li>Validaciones</li></ul>
-              <div class="project__links"><a href="proyectos/reservas/index.html" target="_blank">Demo</a><a href="#">Código</a></div>
-            </div>
-          </article>
-          <article class="project" data-cat="frontend">
-            <div class="project__img" style="--c1:#f59e0b;--c2:#ef4444">🏗️</div>
-            <div class="project__body">
-              <h3>Sitio para constructora</h3>
-              <p>Sitio corporativo con galería de obras, servicios y formulario de cotización.</p>
-              <ul class="chips"><li>HTML</li><li>Tailwind</li><li>JS</li></ul>
-              <div class="project__links"><a href="#">Demo</a><a href="#">Código</a></div>
-            </div>
-          </article>
-          <article class="project" data-cat="fullstack">
-            <div class="project__img" style="--c1:#8b5cf6;--c2:#06b6d4">🛒</div>
-            <div class="project__body">
-              <h3>Mini tienda online</h3>
-              <p>Catálogo de productos, carrito de compras y gestión de pedidos desde un panel.</p>
-              <ul class="chips"><li>React</li><li>Express</li><li>MongoDB</li></ul>
-              <div class="project__links"><a href="#">Demo</a><a href="#">Código</a></div>
-            </div>
-          </article>
-          <article class="project" data-cat="fullstack">
-            <div class="project__img" style="--c1:#14b8a6;--c2:#3b82f6">📊</div>
-            <div class="project__body">
-              <h3>Dashboard de ventas</h3>
-              <p>Panel con KPIs, gráficos, filtros por período y categoría, y exportación de reportes a CSV/Excel.</p>
-              <ul class="chips"><li>JS</li><li>Chart.js</li><li>CSV</li></ul>
-              <div class="project__links"><a href="proyectos/dashboard/index.html" target="_blank">Demo</a><a href="#">Código</a></div>
-            </div>
-          </article>
-          <article class="project" data-cat="frontend">
-            <div class="project__img" style="--c1:#e11d48;--c2:#f97316">👤</div>
-            <div class="project__body">
-              <h3>Portafolio personal</h3>
-              <p>Este mismo sitio: responsive, modo oscuro automático y filtros de proyectos.</p>
-              <ul class="chips"><li>HTML</li><li>CSS</li><li>JS</li></ul>
-              <div class="project__links"><a href="#">Demo</a><a href="#">Código</a></div>
+            <div class="project__meta">
+              <p class="try"><span class="mono">Prueba</span>Cambia el período o la categoría y exporta a CSV.</p>
+              <p class="mono tags">JavaScript · Chart.js · CSV</p>
+              <div class="project__links">
+                <a href="proyectos/dashboard/index.html" target="_blank">Pantalla completa ↗</a>
+                <a href="#" target="_blank">Código ↗</a>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== PROCESO ===== -->
-    <section id="proceso" class="section">
-      <div class="container">
-        <h2 class="section__title">Cómo trabajo</h2>
-        <p class="section__sub">Un proceso claro para que siempre sepas en qué etapa está tu proyecto.</p>
-        <ol class="steps">
-          <li><span>1</span><h3>Reunión</h3><p>Entiendo tu negocio, objetivos y lo que necesitas.</p></li>
-          <li><span>2</span><h3>Propuesta</h3><p>Te envío alcance, plazos y precio cerrado por escrito.</p></li>
-          <li><span>3</span><h3>Desarrollo</h3><p>Avances semanales con un link para que veas el progreso.</p></li>
-          <li><span>4</span><h3>Entrega</h3><p>Publicación, capacitación básica y soporte post-entrega.</p></li>
-        </ol>
+    <section id="servicios" class="section container">
+      <div class="section__head">
+        <h2><span class="mono">02</span>Servicios</h2>
+        <p class="muted">Precios de referencia. Cada proyecto se cotiza según lo que necesites.</p>
+      </div>
+      <div class="services">
+        <article>
+          <h3>Landing page</h3>
+          <p>Una página para presentar tu negocio, adaptada a celular, con formulario o botón de WhatsApp.</p>
+          <p class="price">desde USD 150</p>
+        </article>
+        <article>
+          <h3>Sitio web</h3>
+          <p>Varias páginas, SEO básico, Google Analytics y contenido que puedes editar tú mismo.</p>
+          <p class="price">desde USD 350</p>
+        </article>
+        <article>
+          <h3>App a medida</h3>
+          <p>Frontend, backend y base de datos: usuarios, panel de administración e integraciones.</p>
+          <p class="price">a cotizar</p>
+        </article>
+      </div>
+      <ol class="process">
+        <li><span class="mono">1</span>Conversamos lo que necesitas</li>
+        <li><span class="mono">2</span>Te envío propuesta con precio cerrado</li>
+        <li><span class="mono">3</span>Avances semanales con link de prueba</li>
+        <li><span class="mono">4</span>Publicación y 30 días de soporte</li>
+      </ol>
+    </section>
+
+    <section id="sobre-mi" class="section container about">
+      <h2><span class="mono">03</span>Sobre mí</h2>
+      <div>
+        <p class="about__lead">Estudio Ingeniería Civil Informática y me gusta construir cosas que la gente realmente use.</p>
+        <p class="muted">La carrera me dio una buena base en algoritmos, bases de datos y arquitectura de software. La uso para entregar proyectos ordenados, seguros y fáciles de mantener. Respondo en menos de 24 horas y, al terminar, el código es 100% tuyo.</p>
       </div>
     </section>
 
-    <!-- ===== PLANES ===== -->
-    <section id="planes" class="section section--alt">
-      <div class="container">
-        <h2 class="section__title">Planes</h2>
-        <p class="section__sub">Precios de referencia. Cada proyecto se cotiza según lo que necesites.</p>
-        <div class="grid grid--3">
-          <article class="plan">
-            <h3>Landing Page</h3>
-            <p class="plan__price">desde <strong>USD 150</strong></p>
-            <ul>
-              <li>1 página con hasta 5 secciones</li>
-              <li>Diseño responsive</li>
-              <li>Formulario / botón WhatsApp</li>
-              <li>Entrega en 5–7 días</li>
-            </ul>
-            <a href="#contacto" class="btn btn--ghost">Lo quiero</a>
-          </article>
-          <article class="plan plan--featured">
-            <p class="plan__badge">Más pedido</p>
-            <h3>Sitio Corporativo</h3>
-            <p class="plan__price">desde <strong>USD 350</strong></p>
-            <ul>
-              <li>Hasta 6 páginas</li>
-              <li>SEO básico y Google Analytics</li>
-              <li>Blog o galería autoadministrable</li>
-              <li>Entrega en 2–3 semanas</li>
-            </ul>
-            <a href="#contacto" class="btn">Lo quiero</a>
-          </article>
-          <article class="plan">
-            <h3>App Web a Medida</h3>
-            <p class="plan__price"><strong>A cotizar</strong></p>
-            <ul>
-              <li>Frontend + backend + base de datos</li>
-              <li>Usuarios, roles y panel admin</li>
-              <li>Integraciones (pagos, correos, APIs)</li>
-              <li>Entregas por etapas</li>
-            </ul>
-            <a href="#contacto" class="btn btn--ghost">Conversemos</a>
-          </article>
-        </div>
+    <section id="contacto" class="section container contact">
+      <div>
+        <h2><span class="mono">04</span>Contacto</h2>
+        <p class="contact__big">¿Tienes un proyecto en mente?</p>
+        <ul class="contact__list">
+          <li><span class="mono">Email</span><a href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a></li>
+          <li><span class="mono">Workana</span><a href="#" target="_blank" rel="noopener">Ver perfil ↗</a></li>
+          <li><span class="mono">GitHub</span><a href="#" target="_blank" rel="noopener">github.com/usuario ↗</a></li>
+          <li><span class="mono">LinkedIn</span><a href="#" target="_blank" rel="noopener">Ver perfil ↗</a></li>
+        </ul>
       </div>
-    </section>
-
-    <!-- ===== SOBRE MÍ ===== -->
-    <section id="sobre-mi" class="section">
-      <div class="container about">
-        <div class="about__avatar" aria-hidden="true">TU</div>
-        <div>
-          <h2 class="section__title section__title--left">Sobre mí</h2>
-          <p>Soy <strong>[Tu Nombre]</strong>, estudiante de <strong>Ingeniería Civil Informática</strong> y desarrollador web full stack. Me especializo en crear sitios y aplicaciones web para emprendedores y pequeñas empresas que quieren crecer en internet.</p>
-          <p>Mi formación en ingeniería me da una base sólida en algoritmos, bases de datos y arquitectura de software, y la aplico para entregar productos ordenados, seguros y fáciles de mantener.</p>
-          <ul class="facts">
-            <li><strong>Respuesta</strong> en menos de 24 h</li>
-            <li><strong>Precio cerrado</strong> antes de empezar</li>
-            <li><strong>Código</strong> tuyo al 100% al finalizar</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CONTACTO ===== -->
-    <section id="contacto" class="section section--alt">
-      <div class="container contact">
-        <div>
-          <h2 class="section__title section__title--left">¿Tienes un proyecto en mente?</h2>
-          <p>Cuéntame qué necesitas y te respondo con una propuesta en menos de 24 horas.</p>
-          <ul class="contact__list">
-            <li>📧 <a href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a></li>
-            <li>💼 <a href="#" target="_blank" rel="noopener">Perfil de Workana</a></li>
-            <li>🐙 <a href="#" target="_blank" rel="noopener">GitHub</a></li>
-            <li>🔗 <a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
-          </ul>
-        </div>
-        <!-- Para recibir los mensajes sin backend, crea un formulario gratis en formspree.io
-             y reemplaza el action por tu URL (ej: https://formspree.io/f/xxxxxx) -->
-        <form class="form" id="contact-form" action="#" method="POST">
-          <label>Nombre<input type="text" name="nombre" required></label>
-          <label>Correo<input type="email" name="correo" required></label>
-          <label>Tipo de proyecto
-            <select name="tipo">
-              <option>Landing page</option>
-              <option>Sitio corporativo</option>
-              <option>App web a medida</option>
-              <option>Otro</option>
-            </select>
-          </label>
-          <label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
-          <button type="submit" class="btn">Enviar mensaje</button>
-          <p class="form__status" role="status"></p>
-        </form>
-      </div>
+      <!-- Para recibir mensajes sin backend: crea un formulario gratis en formspree.io
+           y reemplaza el action por tu URL (ej: https://formspree.io/f/xxxxxx) -->
+      <form class="form" id="contact-form" action="#" method="POST">
+        <label>Nombre<input type="text" name="nombre" required></label>
+        <label>Correo<input type="email" name="correo" required></label>
+        <label>Mensaje<textarea name="mensaje" rows="4" placeholder="Cuéntame brevemente qué necesitas" required></textarea></label>
+        <button type="submit" class="btn">Enviar</button>
+        <p class="form__status" role="status"></p>
+      </form>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>© <span id="year"></span> TuMarca Dev · Hecho a mano con HTML, CSS y JavaScript.</p>
-    </div>
+  <footer class="footer container">
+    <span>© <span id="year"></span> [Tu Nombre]</span>
+    <span class="mono">HTML · CSS · JS</span>
   </footer>
 
   <script src="script.js"></script>

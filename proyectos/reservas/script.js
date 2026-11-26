@@ -1,4 +1,4 @@
-// ===== Configuración =====
+// Configuración
 const SERVICIOS = [
   { id: "corte", nombre: "Corte de pelo", duracion: 30, precio: 12000 },
   { id: "barba", nombre: "Perfilado de barba", duracion: 20, precio: 8000 },
@@ -9,11 +9,11 @@ const HORAS = ["10:00", "10:30", "11:00", "11:30", "12:00", "15:00", "15:30", "1
 const DIAS_A_MOSTRAR = 7;
 const CLAVE = "agendapro_reservas";
 
-// ===== Estado =====
+// Estado
 const seleccion = { servicio: null, fecha: null, hora: null };
 let reservas = cargar();
 
-// ===== Persistencia (localStorage con try/catch por si está bloqueado) =====
+// Persistencia (localStorage con try/catch por si está bloqueado)
 function cargar() {
   try { return JSON.parse(localStorage.getItem(CLAVE)) || []; } catch { return []; }
 }
@@ -21,7 +21,7 @@ function guardar() {
   try { localStorage.setItem(CLAVE, JSON.stringify(reservas)); } catch { /* modo privado: solo en memoria */ }
 }
 
-// ===== Utilidades =====
+// Utilidades
 const $ = (id) => document.getElementById(id);
 const clp = (n) => n.toLocaleString("es-CL", { style: "currency", currency: "CLP" });
 // Fecha local en formato AAAA-MM-DD (toISOString usaría UTC y podría cambiar el día)
@@ -40,7 +40,7 @@ function toast(msg) {
   setTimeout(() => t.classList.remove("is-visible"), 2500);
 }
 
-// ===== Paso 1: servicios =====
+// Paso 1: servicios
 $("services").innerHTML = SERVICIOS.map(
   (s) => `<button type="button" class="service" data-id="${s.id}">
             <strong>${s.nombre}</strong><small>${s.duracion} min · ${clp(s.precio)}</small>
@@ -56,7 +56,7 @@ $("services").addEventListener("click", (e) => {
   actualizarResumen();
 });
 
-// ===== Paso 2: días (se salta el domingo) =====
+// Paso 2: días (se salta el domingo)
 function generarDias() {
   const dias = [];
   const d = new Date();
@@ -108,7 +108,7 @@ $("slots").addEventListener("click", (e) => {
   actualizarResumen();
 });
 
-// ===== Resumen =====
+// Resumen
 function actualizarResumen() {
   const { servicio, fecha, hora } = seleccion;
   if (!servicio && !fecha) return;
@@ -119,7 +119,7 @@ function actualizarResumen() {
     ${hora ? hora + " hrs" : "— elige hora"}`;
 }
 
-// ===== Paso 3: confirmar =====
+// Paso 3: confirmar
 $("form").addEventListener("submit", (e) => {
   e.preventDefault();
   const nombre = $("nombre").value.trim();
@@ -141,7 +141,7 @@ $("form").addEventListener("submit", (e) => {
     telefono,
   });
   guardar();
-  toast(`✅ Reserva confirmada: ${fechaLarga(seleccion.fecha)} a las ${seleccion.hora}`);
+  toast(`Reserva confirmada: ${fechaLarga(seleccion.fecha)} a las ${seleccion.hora}`);
 
   // Reiniciar formulario
   e.target.reset();
@@ -152,7 +152,7 @@ $("form").addEventListener("submit", (e) => {
   renderPanel();
 });
 
-// ===== Panel admin =====
+// Panel admin
 function renderPanel() {
   const ordenadas = [...reservas].sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
   const servicio = (id) => SERVICIOS.find((s) => s.id === id);
@@ -185,7 +185,7 @@ $("tbody").addEventListener("click", (e) => {
   toast("Reserva cancelada");
 });
 
-// ===== Cambiar de vista =====
+// Cambiar de vista
 document.querySelectorAll(".view").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".view, .panel").forEach((el) => el.classList.remove("is-active"));

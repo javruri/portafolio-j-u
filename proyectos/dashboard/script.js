@@ -1,4 +1,4 @@
-// ===== Catálogo de ejemplo =====
+// Catálogo de ejemplo
 const PRODUCTOS = [
   { nombre: "Audífonos Bluetooth", categoria: "Tecnología", precio: 24990 },
   { nombre: "Smartwatch Fit", categoria: "Tecnología", precio: 39990 },
@@ -12,9 +12,9 @@ const PRODUCTOS = [
   { nombre: "Mat de yoga", categoria: "Deportes", precio: 17990 },
 ];
 const CATEGORIAS = [...new Set(PRODUCTOS.map((p) => p.categoria))];
-const COLORES = ["#14b8a6", "#6366f1", "#f59e0b", "#ec4899"];
+const COLORES = ["#10b981", "#0a0a0a", "#a3a3a3", "#d4d4d4"];
 
-// ===== Generador de datos simulados (con semilla, para que siempre salgan iguales) =====
+// Generador de datos simulados (con semilla, para que siempre salgan iguales)
 // En un proyecto real estos datos vendrían de una API: fetch("/api/ventas?desde=...")
 function aleatorio(semilla) {
   return () => ((semilla = (semilla * 9301 + 49297) % 233280) / 233280);
@@ -43,7 +43,7 @@ function fechaISO(d) {
 // 180 días: 90 para mostrar + 90 para comparar con el período anterior
 const TODAS = generarVentas(180);
 
-// ===== Utilidades =====
+// Utilidades
 const $ = (id) => document.getElementById(id);
 const clp = (n) => n.toLocaleString("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
 const num = (n) => n.toLocaleString("es-CL");
@@ -61,18 +61,19 @@ function filtrar(dias, categoria, desplazamiento = 0) {
   return TODAS.filter((v) => v.fecha >= desde && v.fecha <= hasta && (categoria === "todas" || v.categoria === categoria));
 }
 
-// ===== Gráficos =====
+// Gráficos
 Chart.defaults.font.family = "Inter, system-ui, sans-serif";
-Chart.defaults.color = "#64748b";
+Chart.defaults.color = "#737373";
+Chart.defaults.font.size = 11;
 
 const graficoLinea = new Chart($("chart-linea"), {
   type: "line",
-  data: { labels: [], datasets: [{ label: "Ingresos", data: [], borderColor: "#14b8a6", backgroundColor: "rgba(20,184,166,.12)", fill: true, tension: .35, pointRadius: 0, pointHoverRadius: 5 }] },
+  data: { labels: [], datasets: [{ label: "Ingresos", data: [], borderColor: "#10b981", borderWidth: 2, backgroundColor: "rgba(16,185,129,.08)", fill: true, cubicInterpolationMode: "monotone", pointRadius: 0, pointHoverRadius: 5 }] },
   options: {
     maintainAspectRatio: false,
     interaction: { mode: "index", intersect: false },
     plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => clp(c.parsed.y) } } },
-    scales: { y: { ticks: { callback: (v) => "$" + v / 1000 + "k" }, grid: { color: "#eef2f7" } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } } },
+    scales: { y: { ticks: { callback: (v) => "$" + v / 1000 + "k" }, grid: { color: "#f0f0f0" }, border: { display: false } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } } },
   },
 });
 
@@ -81,12 +82,12 @@ const graficoDona = new Chart($("chart-dona"), {
   data: { labels: CATEGORIAS, datasets: [{ data: [], backgroundColor: COLORES, borderWidth: 2, borderColor: "#fff" }] },
   options: {
     maintainAspectRatio: false,
-    cutout: "65%",
-    plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: (c) => `${c.label}: ${clp(c.parsed)}` } } },
+    cutout: "72%",
+    plugins: { legend: { position: "bottom", labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true } }, tooltip: { callbacks: { label: (c) => `${c.label}: ${clp(c.parsed)}` } } },
   },
 });
 
-// ===== Render principal =====
+// Render principal
 function variacion(actual, anterior, el) {
   if (!anterior) return (el.textContent = "");
   const pct = ((actual - anterior) / anterior) * 100;
@@ -140,13 +141,13 @@ function render() {
   $("tbody").innerHTML = top
     .map((p) => {
       const pct = a.ingresos ? (p.total / a.ingresos) * 100 : 0;
-      return `<tr><td>${p.producto}</td><td>${p.categoria}</td><td>${num(p.unidades)}</td><td>${clp(p.total)}</td>
+      return `<tr><td>${p.producto}</td><td>${p.categoria}</td><td class="num">${num(p.unidades)}</td><td class="num">${clp(p.total)}</td>
               <td><span class="bar" style="width:${Math.max(pct * 2, 4)}px"></span>${pct.toFixed(1)}%</td></tr>`;
     })
     .join("");
 }
 
-// ===== Exportar CSV =====
+// Exportar CSV
 $("exportar").addEventListener("click", () => {
   const datos = filtrar(Number($("periodo").value), $("categoria").value);
   const filas = [["fecha", "producto", "categoria", "unidades", "total"], ...datos.map((v) => [v.fecha, v.producto, v.categoria, v.unidades, v.total])];
@@ -157,7 +158,7 @@ $("exportar").addEventListener("click", () => {
   URL.revokeObjectURL(url);
 });
 
-// ===== Inicio =====
+// Inicio
 $("categoria").innerHTML += CATEGORIAS.map((c) => `<option value="${c}">${c}</option>`).join("");
 $("periodo").addEventListener("change", render);
 $("categoria").addEventListener("change", render);

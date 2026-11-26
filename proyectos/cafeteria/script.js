@@ -1,4 +1,4 @@
-// ===== Datos del menú (en un proyecto real podrían venir de una API) =====
+// Datos de la carta (en un proyecto real vendrían de una API o un CMS)
 const menu = {
   cafe: [
     { nombre: "Espresso", desc: "Intenso y aromático", precio: 1800 },
@@ -50,7 +50,7 @@ document.querySelectorAll(".tab").forEach((tab) => {
 });
 mostrarMenu("cafe");
 
-// ===== ¿Está abierto ahora? =====
+// ¿Está abierto ahora?
 // Horarios: [hora apertura, hora cierre] por día (0 = domingo)
 const horarios = { 0: [10, 18], 1: [8, 20], 2: [8, 20], 3: [8, 20], 4: [8, 20], 5: [8, 20], 6: [9, 20] };
 const ahora = new Date();
@@ -58,15 +58,16 @@ const [abre, cierra] = horarios[ahora.getDay()];
 const hora = ahora.getHours() + ahora.getMinutes() / 60;
 const estado = document.getElementById("open-status");
 const abierto = hora >= abre && hora < cierra;
-estado.textContent = abierto ? `🟢 Abierto ahora · cierra a las ${cierra}:00` : `🔴 Cerrado ahora · abrimos a las ${abre}:00`;
+estado.textContent = abierto ? `Abierto · cierra a las ${cierra}:00` : `Cerrado · abre a las ${abre}:00`;
 estado.classList.add(abierto ? "is-open" : "is-closed");
 
-// ===== Navegación =====
+// Navegación
 const nav = document.querySelector(".nav");
 window.addEventListener("scroll", () => nav.classList.toggle("is-scrolled", window.scrollY > 50));
 
 const links = document.querySelector(".nav__links");
-document.querySelector(".nav__toggle").addEventListener("click", () => links.classList.toggle("is-open"));
+const toggle = document.querySelector(".nav__toggle");
+toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", links.classList.toggle("is-open")));
 links.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => links.classList.remove("is-open")));
 
 document.getElementById("year").textContent = new Date().getFullYear();

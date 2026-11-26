@@ -3,41 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ventas Dashboard — Panel de ventas</title>
-  <meta name="description" content="Dashboard de ventas de ejemplo con gráficos, filtros por período y categoría, y exportación a CSV.">
+  <title>Dashboard de ventas</title>
+  <meta name="description" content="Dashboard de ventas con gráficos, filtros por período y categoría, y exportación a CSV.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">📊 <span>VentasPro</span></div>
-    <nav>
-      <a class="is-active" href="#">🏠 <span>Resumen</span></a>
-      <a href="#">🧾 <span>Pedidos</span></a>
-      <a href="#">📦 <span>Productos</span></a>
-      <a href="#">👥 <span>Clientes</span></a>
-      <a href="#">⚙️ <span>Ajustes</span></a>
-    </nav>
-  </aside>
+  <header class="top">
+    <div class="container top__inner">
+      <span class="logo"><i></i>panel de ventas</span>
+      <nav class="tabs">
+        <a class="is-active" href="#">Resumen</a>
+        <a href="#">Pedidos</a>
+        <a href="#">Productos</a>
+        <a href="#">Clientes</a>
+      </nav>
+    </div>
+  </header>
 
-  <main class="main">
+  <main class="container main">
     <header class="header">
       <div>
-        <h1>Resumen de ventas</h1>
+        <h1>Resumen</h1>
         <p class="muted">Tienda online de ejemplo · datos simulados</p>
       </div>
       <div class="controls">
         <select id="periodo" aria-label="Período">
-          <option value="7">Últimos 7 días</option>
-          <option value="30" selected>Últimos 30 días</option>
-          <option value="90">Últimos 90 días</option>
+          <option value="7">7 días</option>
+          <option value="30" selected>30 días</option>
+          <option value="90">90 días</option>
         </select>
         <select id="categoria" aria-label="Categoría">
           <option value="todas">Todas las categorías</option>
         </select>
-        <button id="exportar" class="btn">⬇ Exportar CSV</button>
+        <button id="exportar" class="btn">Exportar CSV</button>
       </div>
     </header>
 
@@ -45,16 +46,16 @@
       <article class="kpi"><span>Ingresos</span><strong id="k-ingresos">—</strong><small id="k-ingresos-d"></small></article>
       <article class="kpi"><span>Pedidos</span><strong id="k-pedidos">—</strong><small id="k-pedidos-d"></small></article>
       <article class="kpi"><span>Ticket promedio</span><strong id="k-ticket">—</strong><small id="k-ticket-d"></small></article>
-      <article class="kpi"><span>Unidades vendidas</span><strong id="k-unidades">—</strong><small id="k-unidades-d"></small></article>
+      <article class="kpi"><span>Unidades</span><strong id="k-unidades">—</strong><small id="k-unidades-d"></small></article>
     </section>
 
     <section class="charts">
-      <article class="card card--wide">
+      <article class="card">
         <h2>Ingresos por día</h2>
         <div class="chart-box"><canvas id="chart-linea"></canvas></div>
       </article>
       <article class="card">
-        <h2>Ventas por categoría</h2>
+        <h2>Por categoría</h2>
         <div class="chart-box"><canvas id="chart-dona"></canvas></div>
       </article>
     </section>
@@ -63,7 +64,7 @@
       <h2>Productos más vendidos</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Producto</th><th>Categoría</th><th>Unidades</th><th>Ingresos</th><th>% del total</th></tr></thead>
+          <thead><tr><th>Producto</th><th>Categoría</th><th class="num">Unidades</th><th class="num">Ingresos</th><th>% del total</th></tr></thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>

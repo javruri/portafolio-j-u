@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AgendaPro — Reserva tu hora</title>
-  <meta name="description" content="Sistema de reservas de ejemplo: elige servicio, día y hora; panel para ver y cancelar reservas.">
+  <title>Barbería — Agenda de horas</title>
+  <meta name="description" content="Sistema de reservas: elige servicio, día y hora; panel para ver y cancelar reservas.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,49 +13,56 @@
 <body>
   <header class="top">
     <div class="container top__inner">
-      <span class="logo">📅 AgendaPro</span>
+      <span class="logo">barbería<span>/</span>agenda de horas</span>
       <div class="views" role="tablist">
         <button class="view is-active" data-view="reservar">Reservar</button>
-        <button class="view" data-view="panel">Panel admin <span class="badge" id="badge">0</span></button>
+        <button class="view" data-view="panel">Admin <span class="badge" id="badge">0</span></button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- ===== VISTA: RESERVAR ===== -->
+    <!-- Vista cliente -->
     <section id="reservar" class="panel is-active">
-      <h1>Reserva tu hora en 3 pasos</h1>
-      <p class="muted">Peluquería &amp; Barbería "Estilo Urbano" · Proyecto de demostración</p>
+      <div class="intro">
+        <h1>Reserva tu hora.</h1>
+        <p class="muted">Peluquería y barbería · Proyecto de demostración</p>
+      </div>
 
       <form id="form" class="booking" novalidate>
         <div class="step">
-          <h2><span>1</span> Elige el servicio</h2>
+          <h2><span>01</span> Servicio</h2>
           <div class="services" id="services"></div>
         </div>
 
         <div class="step">
-          <h2><span>2</span> Elige día y hora</h2>
+          <h2><span>02</span> Día y hora</h2>
           <div class="days" id="days"></div>
           <div class="slots" id="slots"><p class="muted">Selecciona un día para ver los horarios.</p></div>
         </div>
 
         <div class="step">
-          <h2><span>3</span> Tus datos</h2>
+          <h2><span>03</span> Tus datos</h2>
           <div class="fields">
             <label>Nombre<input id="nombre" type="text" maxlength="50" required></label>
             <label>Teléfono<input id="telefono" type="tel" placeholder="+56 9 1234 5678" maxlength="20" required></label>
           </div>
         </div>
 
-        <div class="summary" id="summary">Completa los pasos para ver el resumen.</div>
-        <p class="error" id="error" role="alert"></p>
-        <button type="submit" class="btn">Confirmar reserva</button>
+        <div class="confirm">
+          <div class="summary" id="summary">Completa los pasos para ver el resumen.</div>
+          <p class="error" id="error" role="alert"></p>
+          <button type="submit" class="btn">Confirmar reserva</button>
+        </div>
       </form>
     </section>
 
-    <!-- ===== VISTA: PANEL ===== -->
+    <!-- Vista administrador -->
     <section id="panel" class="panel">
-      <h1>Panel de administración</h1>
+      <div class="intro">
+        <h1>Panel.</h1>
+        <p class="muted">Reservas guardadas en este navegador</p>
+      </div>
       <div class="kpis">
         <div class="kpi"><span>Reservas</span><strong id="k-total">0</strong></div>
         <div class="kpi"><span>Hoy</span><strong id="k-hoy">0</strong></div>
@@ -67,7 +74,7 @@
           <tbody id="tbody"></tbody>
         </table>
       </div>
-      <p class="muted small">Los datos se guardan en tu navegador (localStorage). En un proyecto real se guardarían en una base de datos a través de una API.</p>
+      <p class="muted small">Los datos se guardan con localStorage. En producción irían a una base de datos a través de una API.</p>
     </section>
   </main>
 
