@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robot de facturas — Automatización con Python</title>
+  <meta name="description" content="Demo de automatización: lee facturas PDF, valida sus datos, las concilia con la cartola del banco y genera un Excel. Python corriendo en el navegador.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="container top__inner">
+      <span class="logo">robot<span>/</span>facturas</span>
+      <span class="py" id="py-estado"><i></i>Cargando Python…</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow mono">Automatización · RPA</p>
+      <h1>De facturas en PDF a un Excel conciliado, sin digitar nada.</h1>
+      <p class="muted">El robot lee cada factura, extrae y valida sus datos, la cruza con la cartola del banco y te entrega el resultado en Excel. Es el mismo código Python del proyecto, ejecutándose en tu navegador.</p>
+    </section>
+
+    <section class="paso">
+      <h2><span class="mono">01</span>Facturas de entrada</h2>
+      <div class="archivos" id="archivos"></div>
+      <label class="subir">
+        <input type="file" id="subir" accept="application/pdf" multiple>
+        + Agregar mis propias facturas PDF
+      </label>
+    </section>
+
+    <section class="paso">
+      <h2><span class="mono">02</span>Ejecutar</h2>
+      <button class="btn" id="ejecutar" disabled>Ejecutar robot</button>
+      <pre class="consola mono" id="consola">Esperando…</pre>
+    </section>
+
+    <section class="paso" id="resultados" hidden>
+      <h2><span class="mono">03</span>Resultado</h2>
+      <div class="kpis" id="kpis"></div>
+
+      <h3>Facturas leídas</h3>
+      <div class="tabla"><table id="tabla-facturas"></table></div>
+
+      <h3>Conciliación con el banco</h3>
+      <div class="tabla"><table id="tabla-conciliacion"></table></div>
+
+      <div class="acciones">
+        <button class="btn" id="descargar">Descargar Excel</button>
+        <!-- Cambia este link cuando subas la carpeta "automatizaciones" a GitHub -->
+        <a class="link" href="https://github.com/" target="_blank" rel="noopener" id="codigo">Ver código en GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer muted">
+    Python 3 (Pyodide) · pdf.js · openpyxl — los archivos se procesan en tu navegador, no se suben a ningún servidor.
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
