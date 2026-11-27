@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>[Tu Nombre] — Desarrollo web</title>
+  <title>SurData — Desarrollo web</title>
   <meta name="description" content="Estudiante de Ingeniería Civil Informática. Desarrollo web frontend y backend: landing pages, sitios y aplicaciones a medida.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 
   <header class="nav">
     <div class="container nav__inner">
-      <a href="#inicio" class="logo">tunombre<span>.dev</span></a>
+      <a href="#inicio" class="logo">SurData<span>.dev</span></a>
       <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false">Menú</button>
       <nav class="nav__links">
         <a href="#proyectos">Proyectos</a>
@@ -28,8 +28,8 @@
   <main>
     <section id="inicio" class="hero container">
       <p class="status">Disponible para proyectos freelance</p>
-      <h1>Hola, soy [Tu Nombre].<br><span class="grad">Desarrollo sitios y aplicaciones web.</span></h1>
-      <p class="lead">Estudiante de último año de Ingeniería Civil Informática. Trabajo frontend y backend: desde una landing para tu negocio hasta una app con base de datos.</p>
+      <h1>Hola, soy SurData.<br><span class="grad">Desarrollo sitios y aplicaciones web.</span></h1>
+      <p class="lead">Empresa dedicada al desarrollo web y manejo de sistema. Trabajo frontend y backend: desde una landing para tu negocio hasta una app con base de datos.</p>
       <div class="hero__cta">
         <a href="#proyectos" class="btn">Probar demos en vivo</a>
         <a href="#contacto" class="link">Escríbeme →</a>
@@ -50,19 +50,20 @@
           <button role="tab" class="is-active" data-demo="0">Cafetería</button>
           <button role="tab" data-demo="1">Barbería</button>
           <button role="tab" data-demo="2">Dashboard</button>
+          <button role="tab" data-demo="3">Gimnasio</button>
         </div>
 
         <div class="browser">
           <div class="browser__bar">
             <span class="browser__dots"><i></i><i></i><i></i></span>
-            <span class="browser__url mono" id="demo-url">tunombre.dev/cafeteria</span>
+            <span class="browser__url mono" id="demo-url">surdata.dev/cafeteria</span>
             <div class="device" aria-label="Tamaño de pantalla">
               <button class="is-active" data-device="desktop">Escritorio</button>
               <button data-device="mobile">Celular</button>
             </div>
           </div>
           <div class="browser__screen" id="demo-screen">
-            <iframe id="demo-frame" src="proyectos/cafeteria/index.html" title="Demo en vivo"></iframe>
+            <iframe id="demo-frame" src="proyectos/cafeteria/index.html" title="Demo en vivo" allow="camera"></iframe>
           </div>
         </div>
 
@@ -108,6 +109,21 @@
               <div class="project__links">
                 <a href="proyectos/dashboard/index.html" target="_blank">Pantalla completa ↗</a>
                 <a href="#" target="_blank">Código ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-demo="3" data-src="proyectos/gimnasio/index.html" data-url="gymtrack">
+            <div>
+              <h3>Sistema de gestión para gimnasios</h3>
+              <p>Aplicación full stack con 3 roles: el administrador controla socios, pagos, accesos por QR o RUT, máquinas y reportes; el entrenador gestiona alumnos, rutinas y agenda; el cliente ve su rutina, progreso y membresía.</p>
+            </div>
+            <div class="project__meta">
+              <p class="try"><span class="mono">Prueba</span>Entra como Admin, Entrenador o Cliente con un clic.</p>
+              <p class="mono tags">React · Node.js · Express · PostgreSQL · JWT</p>
+              <div class="project__links">
+                <a href="proyectos/gimnasio/index.html" target="_blank">Pantalla completa ↗</a>
+                <a href="https://github.com/NAS-one/GymTrack" target="_blank" rel="noopener">Código ↗</a>
               </div>
             </div>
           </article>

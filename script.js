@@ -28,7 +28,7 @@ tabs.forEach((tab) =>
     const ficha = document.querySelector(`.player__info .project[data-demo="${n}"]`);
     pantalla.classList.add("is-loading");
     frame.src = ficha.dataset.src;
-    url.textContent = "tunombre.dev/" + ficha.dataset.url;
+    url.textContent = "surdata.dev/" + ficha.dataset.url;
   })
 );
 frame.addEventListener("load", () => pantalla.classList.remove("is-loading"));
